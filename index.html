@@ -1,1 +1,102 @@
-hai saya opi
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Serbaguna</title>
+    <meta name="description" content="Aplikasi To-Do List serbaguna untuk mengatur tugas, belanja, dan acara dengan pengingat otomatis.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>To-Do List <span class="highlight">Pro</span></h1>
+            <p class="subtitle">Atur harimu, capai targetmu.</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <div class="input-section glass-panel">
+                <div class="input-group">
+                    <input type="text" id="task-input" placeholder="Apa yang perlu dilakukan?">
+                </div>
+                
+                <div class="options-group">
+                    <select id="category-select">
+                        <option value="task" selected>📝 Tugas</option>
+                        <option value="shopping">🛒 Belanja</option>
+                        <option value="event">📅 Acara</option>
+                    </select>
+                    
+                    <input type="datetime-local" id="reminder-input" aria-label="Set Reminder">
+                    
+                    <button id="add-btn"><i class="fas fa-plus"></i> Tambah</button>
+                </div>
+            </div>
+
+            <!-- Dashboard / Stats -->
+            <div class="dashboard glass-panel">
+                <div class="stat-item">
+                    <span id="total-tasks">0</span>
+                    <p>Total</p>
+                </div>
+                <div class="stat-item">
+                    <span id="completed-tasks">0</span>
+                    <p>Selesai</p>
+                </div>
+                <div class="stat-item">
+                    <span id="pending-tasks">0</span>
+                    <p>Tertunda</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="pending">Tertunda</button>
+                <button class="filter-btn" data-filter="completed">Selesai</button>
+            </div>
+
+            <!-- Task List -->
+            <ul id="task-list" class="task-list">
+                <!-- Tasks will be injected here -->
+                <!-- Example Task Structure
+                <li class="task-item category-task">
+                    <div class="task-content">
+                        <span class="task-title">Design Homepage</span>
+                        <div class="task-meta">
+                            <span class="category-tag"><i class="fas fa-tasks"></i> Tugas</span>
+                            <span class="reminder-tag"><i class="far fa-clock"></i> 12 Des, 14:00</span>
+                        </div>
+                    </div>
+                    <div class="task-actions">
+                        <button class="check-btn"><i class="fas fa-check"></i></button>
+                        <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                    </div>
+                </li>
+                -->
+            </ul>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <i class="fas fa-clipboard-list"></i>
+                <p>Belum ada kegiatan. Mulai tambahkan sekarang!</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
